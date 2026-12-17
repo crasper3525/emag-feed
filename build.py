@@ -72,6 +72,9 @@ ROWS = """1;16113-440;2234.21;418;-
 41;-;7862.39;1467;C
 47;-;6442.12;1202;C
 49;-;30677.78;5724;C"""
+# HU: 28/61 duplicate PNK, 51/69 not on HU; HU_NOPRICE = Shopify price outside eMAG HU min/max, update stock+status only
+HU_SKIP={"28","61","51","69"}
+HU_NOPRICE={"54","55","58","59","65","66","72","74","94"}
 nodes=[]
 for f in sys.argv[1:]:
     t=open(f).read(); i=t.index('{"data"'); d,_=json.JSONDecoder().raw_decode(t[i:]); nodes+=d["data"]["products"]["nodes"]
@@ -90,10 +93,15 @@ for line in ROWS.strip().split("\n"):
     if flag=="C": q=0
     if ro!="-": out["ro"].append(f"<product><id>{oid}</id><stock>{q}</stock><sale_price>{ro}</sale_price></product>")
     if bg!="-": out["bg"].append(f"<product><id>{oid}</id><stock>{q}</stock><sale_price>{bg}</sale_price></product>")
-    if pr is not None:
-        huf=round(pr/1.2*361); st=1; hq=q
-        if flag in ("H","C"): st=0; hq=0
-        out["hu"].append(f"<product><id>{oid}</id><stock>{hq}</stock><sale_price>{huf}</sale_price><status>{st}</status></product>")
+    if oid in HU_SKIP: continue
+    if flag in ("H","C"):
+        out["hu"].append(f"<product><id>{oid}</id><stock>0</stock><status>0</status></product>")
+    elif pr is not None:
+        huf=round(pr/1.2*361)
+        if oid in HU_NOPRICE:
+            out["hu"].append(f"<product><id>{oid}</id><stock>{q}</stock><status>1</status></product>")
+        else:
+            out["hu"].append(f"<product><id>{oid}</id><stock>{q}</stock><sale_price>{huf}</sale_price><status>1</status></product>")
 for m,rows in out.items():
     open(f"emag-{m}.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<products>\n'+"\n".join(rows)+"\n</products>\n")
     print(m,len(rows))
