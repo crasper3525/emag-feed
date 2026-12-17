@@ -1,0 +1,65 @@
+name: Refresh eMAG feeds
+
+# eMAG downloads the feeds at 08:40, 11:40, 14:40, 17:40 and 20:40 Sofia time.
+# Every 30 minutes, because GitHub may start scheduled runs late.
+on:
+  schedule:
+    - cron: "13,43 7-20 * * *"
+      timezone: "Europe/Sofia"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-feeds
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+    steps:
+      - name: Keys not added yet
+        if: env.SHOPIFY_CLIENT_ID == ''
+        run: echo "::warning::Add the secrets SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET. Nothing was refreshed."
+
+      - uses: actions/checkout@v5
+        if: env.SHOPIFY_CLIENT_ID != ''
+
+      - name: Download from Shopify
+        if: env.SHOPIFY_CLIENT_ID != ''
+        env:
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: mkdir -p "$RUNNER_TEMP/pages" && python3 fetch.py "$RUNNER_TEMP/pages"
+
+      - name: Build and check
+        if: env.SHOPIFY_CLIENT_ID != ''
+        run: |
+          python3 build.py "$RUNNER_TEMP"/pages/page*.json
+          for m in ro bg hu; do
+            n=$(grep -c '<product>' "emag-$m.xml" || true)
+            if [ "$n" -lt 50 ]; then echo "::error::emag-$m.xml has only $n products, not publishing"; exit 1; fi
+          done
+
+      - name: Publish if changed
+        if: env.SHOPIFY_CLIENT_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          stamp=$(TZ=Europe/Sofia date '+%Y-%m-%d %H:%M')
+          if ! git diff --quiet -- emag-ro.xml emag-bg.xml emag-hu.xml; then
+            git commit -m "Feed refresh $stamp" -- emag-ro.xml emag-bg.xml emag-hu.xml
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            # GitHub turns off schedules in public repos after 60 days without activity
+            git commit --allow-empty -m "Keep schedule active $stamp"
+          else
+            echo "No changes"; exit 0
+          fi
+          git push
+          # A push made with the workflow token does not start a Pages build by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
