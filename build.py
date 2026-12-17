@@ -67,13 +67,14 @@ ROWS = """1;16113-440;2234.21;418;-
 93;15012-406;326.93;61;-
 94;11069;294.77;55;-
 16517801;16517EN-801;1685;473;-
+95;19304EN;2581.96;-;-
 8;-;22438.31;4198;C
 40;-;24396.44;4552;C
 41;-;7862.39;1467;C
 47;-;6442.12;1202;C
 49;-;30677.78;5724;C"""
 # HU: 28/61 duplicate PNK, 51/69 not on HU; HU_NOPRICE = Shopify price outside eMAG HU min/max, update stock+status only
-HU_SKIP={"28","61","51","69"}
+HU_SKIP={"28","61","51","69","95"}  # 95 Fortress 4 trepte: RO only (Dec 2026)
 HU_NOPRICE={"54","55","58","59","65","66","72","74","94"}
 # Discontinued: offer deactivated on eMAG RO (stock 0, status 0)
 RO_OFF={"71"}  # DS-XL Double Sided - no longer sold (Dec 2026)
