@@ -75,6 +75,8 @@ ROWS = """1;16113-440;2234.21;418;-
 # HU: 28/61 duplicate PNK, 51/69 not on HU; HU_NOPRICE = Shopify price outside eMAG HU min/max, update stock+status only
 HU_SKIP={"28","61","51","69"}
 HU_NOPRICE={"54","55","58","59","65","66","72","74","94"}
+# Discontinued: offer deactivated on eMAG RO (stock 0, status 0)
+RO_OFF={"71"}  # DS-XL Double Sided - no longer sold (Dec 2026)
 nodes=[]
 for f in sys.argv[1:]:
     t=open(f).read(); i=t.index('{"data"'); d,_=json.JSONDecoder().raw_decode(t[i:]); nodes+=d["data"]["products"]["nodes"]
@@ -102,6 +104,8 @@ for line in ROWS.strip().split("\n"):
             out["hu"].append(f"<product><id>{oid}</id><stock>{q}</stock><status>1</status></product>")
         else:
             out["hu"].append(f"<product><id>{oid}</id><stock>{q}</stock><sale_price>{huf}</sale_price><status>1</status></product>")
+for oid in RO_OFF:
+    out["ro"].append(f"<product><id>{oid}</id><stock>0</stock><status>0</status></product>")
 for m,rows in out.items():
     open(f"emag-{m}.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<products>\n'+"\n".join(rows)+"\n</products>\n")
     print(m,len(rows))
