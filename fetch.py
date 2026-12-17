@@ -18,7 +18,7 @@ def post(url, body, headers, tries=4):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if n == tries - 1 or (e.code != 429 and e.code < 500):
-                sys.exit(f"Shopify HTTP {e.code} at {urllib.parse.urlsplit(url).path}")
+                sys.exit(f"Shopify HTTP {e.code} at {urllib.parse.urlsplit(url).path}: {e.read().decode('utf-8', 'replace')[:300]}")
         except (urllib.error.URLError, TimeoutError) as e:
             if n == tries - 1:
                 sys.exit(f"Shopify connection failed: {e}")
