@@ -2,7 +2,7 @@
 <products>
 <product><id>1</id><stock>37</stock><sale_price>2234.21</sale_price></product>
 <product><id>2</id><stock>24</stock><sale_price>2669.03</sale_price></product>
-<product><id>3</id><stock>39</stock><sale_price>3151.39</sale_price></product>
+<product><id>3</id><stock>38</stock><sale_price>3151.39</sale_price></product>
 <product><id>4</id><stock>14</stock><sale_price>3558.71</sale_price></product>
 <product><id>5</id><stock>12</stock><sale_price>3559.77</sale_price></product>
 <product><id>6</id><stock>22</stock><sale_price>2394.77</sale_price></product>
