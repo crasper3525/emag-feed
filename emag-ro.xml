@@ -46,7 +46,7 @@
 <product><id>50</id><stock>26</stock><sale_price>3049.56</sale_price></product>
 <product><id>52</id><stock>9</stock><sale_price>5825.78</sale_price></product>
 <product><id>53</id><stock>26</stock><sale_price>3129.95</sale_price></product>
-<product><id>54</id><stock>4</stock><sale_price>4019.63</sale_price></product>
+<product><id>54</id><stock>0</stock><sale_price>4019.63</sale_price></product>
 <product><id>55</id><stock>46</stock><sale_price>3392.56</sale_price></product>
 <product><id>56</id><stock>15</stock><sale_price>3628.38</sale_price></product>
 <product><id>57</id><stock>8</stock><sale_price>6463.56</sale_price></product>

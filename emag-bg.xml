@@ -47,7 +47,7 @@
 <product><id>51</id><stock>21</stock><sale_price>607</sale_price></product>
 <product><id>52</id><stock>9</stock><sale_price>1087</sale_price></product>
 <product><id>53</id><stock>26</stock><sale_price>584</sale_price></product>
-<product><id>54</id><stock>4</stock><sale_price>750</sale_price></product>
+<product><id>54</id><stock>0</stock><sale_price>750</sale_price></product>
 <product><id>55</id><stock>46</stock><sale_price>633</sale_price></product>
 <product><id>56</id><stock>15</stock><sale_price>677</sale_price></product>
 <product><id>57</id><stock>8</stock><sale_price>1206</sale_price></product>

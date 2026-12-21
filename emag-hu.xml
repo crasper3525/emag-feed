@@ -45,7 +45,7 @@
 <product><id>50</id><stock>26</stock><sale_price>195542</sale_price><status>1</status></product>
 <product><id>52</id><stock>0</stock><status>0</status></product>
 <product><id>53</id><stock>26</stock><sale_price>210884</sale_price><status>1</status></product>
-<product><id>54</id><stock>4</stock><status>1</status></product>
+<product><id>54</id><stock>0</stock><status>1</status></product>
 <product><id>55</id><stock>46</stock><status>1</status></product>
 <product><id>56</id><stock>15</stock><sale_price>244578</sale_price><status>1</status></product>
 <product><id>57</id><stock>0</stock><status>0</status></product>
