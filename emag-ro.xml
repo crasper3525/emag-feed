@@ -30,8 +30,8 @@
 <product><id>29</id><stock>7</stock><sale_price>1318.44</sale_price></product>
 <product><id>30</id><stock>18</stock><sale_price>871.24</sale_price></product>
 <product><id>31</id><stock>40</stock><sale_price>2987.86</sale_price></product>
-<product><id>32</id><stock>31</stock><sale_price>3313.9</sale_price></product>
-<product><id>33</id><stock>8</stock><sale_price>3998.06</sale_price></product>
+<product><id>32</id><stock>30</stock><sale_price>3313.9</sale_price></product>
+<product><id>33</id><stock>0</stock><sale_price>3998.06</sale_price></product>
 <product><id>34</id><stock>17</stock><sale_price>1063.65</sale_price></product>
 <product><id>35</id><stock>43</stock><sale_price>865.89</sale_price></product>
 <product><id>36</id><stock>18</stock><sale_price>764.34</sale_price></product>
@@ -65,7 +65,7 @@
 <product><id>91</id><stock>31</stock><sale_price>356.94</sale_price></product>
 <product><id>93</id><stock>43</stock><sale_price>326.93</sale_price></product>
 <product><id>94</id><stock>31</stock><sale_price>294.77</sale_price></product>
-<product><id>16517801</id><stock>23</stock><sale_price>1685</sale_price></product>
+<product><id>16517801</id><stock>22</stock><sale_price>1685</sale_price></product>
 <product><id>95</id><stock>15</stock><sale_price>2581.96</sale_price></product>
 <product><id>8</id><stock>0</stock><sale_price>22438.31</sale_price></product>
 <product><id>40</id><stock>0</stock><sale_price>24396.44</sale_price></product>

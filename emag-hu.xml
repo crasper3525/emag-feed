@@ -29,8 +29,8 @@
 <product><id>29</id><stock>7</stock><sale_price>106194</sale_price><status>1</status></product>
 <product><id>30</id><stock>18</stock><sale_price>58662</sale_price><status>1</status></product>
 <product><id>31</id><stock>40</stock><sale_price>201558</sale_price><status>1</status></product>
-<product><id>32</id><stock>31</stock><sale_price>235252</sale_price><status>1</status></product>
-<product><id>33</id><stock>8</stock><sale_price>283686</sale_price><status>1</status></product>
+<product><id>32</id><stock>30</stock><sale_price>235252</sale_price><status>1</status></product>
+<product><id>33</id><stock>0</stock><sale_price>283686</sale_price><status>1</status></product>
 <product><id>34</id><stock>17</stock><sale_price>71899</sale_price><status>1</status></product>
 <product><id>35</id><stock>43</stock><sale_price>58662</sale_price><status>1</status></product>
 <product><id>36</id><stock>18</stock><sale_price>51442</sale_price><status>1</status></product>
@@ -63,7 +63,7 @@
 <product><id>91</id><stock>31</stock><sale_price>24067</sale_price><status>1</status></product>
 <product><id>93</id><stock>43</stock><sale_price>21961</sale_price><status>1</status></product>
 <product><id>94</id><stock>31</stock><status>1</status></product>
-<product><id>16517801</id><stock>23</stock><sale_price>150116</sale_price><status>1</status></product>
+<product><id>16517801</id><stock>22</stock><sale_price>150116</sale_price><status>1</status></product>
 <product><id>8</id><stock>0</stock><status>0</status></product>
 <product><id>40</id><stock>0</stock><status>0</status></product>
 <product><id>41</id><stock>0</stock><status>0</status></product>
