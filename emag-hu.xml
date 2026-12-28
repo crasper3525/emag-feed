@@ -59,7 +59,7 @@
 <product><id>66</id><stock>44</stock><status>1</status></product>
 <product><id>72</id><stock>7</stock><status>1</status></product>
 <product><id>74</id><stock>8</stock><status>1</status></product>
-<product><id>75</id><stock>41</stock><sale_price>204567</sale_price><status>1</status></product>
+<product><id>75</id><stock>40</stock><sale_price>204567</sale_price><status>1</status></product>
 <product><id>91</id><stock>31</stock><sale_price>24067</sale_price><status>1</status></product>
 <product><id>93</id><stock>43</stock><sale_price>21961</sale_price><status>1</status></product>
 <product><id>94</id><stock>31</stock><status>1</status></product>
